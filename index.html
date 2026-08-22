@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Andrian 🤎</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:"Trebuchet MS",Arial,sans-serif;
+    background:#c8afe8;
+    color:white;
+}
+
+/* BACKGROUND */
+
+.bg{
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 20%,#f4eaff 0%,transparent 28%),
+        radial-gradient(circle at 80% 75%,#e3ccff 0%,transparent 30%),
+        linear-gradient(135deg,#a98bd3,#c7afe8,#eadfff);
+    z-index:-3;
+}
+
+.glow{
+    position:fixed;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    background:white;
+    opacity:.13;
+    filter:blur(70px);
+    top:35%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:-2;
+}
+
+/* SLIDE */
+
+.slider{
+    width:100vw;
+    height:100vh;
+    position:relative;
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    padding:45px 25px 85px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    opacity:0;
+    transform:translateX(35px) scale(.97);
+    pointer-events:none;
+    transition:.7s ease;
+}
+
+.slide.active{
+    opacity:1;
+    transform:translateX(0) scale(1);
+    pointer-events:auto;
+}
+
+.kecil{
+    font-size:13px;
+    letter-spacing:3px;
+    opacity:.8;
+    margin-bottom:14px;
+}
+
+h1{
+    font-size:43px;
+    margin:5px 0 10px;
+    text-shadow:0 5px 20px rgba(80,40,120,.2);
+}
+
+h2{
+    font-size:29px;
+    margin:10px 0;
+}
+
+p{
+    max-width:520px;
+    font-size:17px;
+    line-height:1.8;
+    margin:12px auto;
+}
+
+.big{
+    font-size:24px;
+    font-weight:bold;
+    line-height:1.5;
+}
+
+button{
+    border:none;
+    padding:15px 27px;
+    border-radius:50px;
+    margin-top:25px;
+    background:rgba(255,255,255,.92);
+    color:#8056ad;
+    font-size:16px;
+    font-weight:bold;
+    box-shadow:0 10px 30px rgba(70,35,100,.22);
+    cursor:pointer;
+    transition:.25s;
+}
+
+button:active{
+    transform:scale(.94);
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* PANDA */
+
+.panda{
+    position:relative;
+    width:145px;
+    height:135px;
+    margin:15px auto 25px;
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-9px)}
+}
+
+.ear{
+    position:absolute;
+    width:47px;
+    height:47px;
+    background:#704c40;
+    border-radius:50%;
+    top:3px;
+}
+
+.ear.left{left:8px}
+.ear.right{right:8px}
+
+.face{
+    position:absolute;
+    width:112px;
+    height:105px;
+    left:16px;
+    top:22px;
+    background:#fffaf8;
+    border-radius:48% 48% 45% 45%;
+    box-shadow:0 8px 20px rgba(70,40,80,.15);
+}
+
+.eye{
+    position:absolute;
+    width:30px;
+    height:38px;
+    background:#65443c;
+    border-radius:50%;
+    top:30px;
+}
+
+.eye.left{
+    left:19px;
+    transform:rotate(25deg);
+}
+
+.eye.right{
+    right:19px;
+    transform:rotate(-25deg);
+}
+
+.eye::after{
+    content:"";
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:white;
+    border-radius:50%;
+    top:7px;
+    left:7px;
+}
+
+.nose{
+    position:absolute;
+    width:15px;
+    height:11px;
+    background:#49332e;
+    border-radius:50%;
+    top:60px;
+    left:49px;
+}
+
+.mouth{
+    position:absolute;
+    width:25px;
+    height:13px;
+    border-bottom:3px solid #49332e;
+    border-radius:50%;
+    top:68px;
+    left:43px;
+}
+
+.blush{
+    position:absolute;
+    width:18px;
+    height:9px;
+    background:#f3a8bd;
+    opacity:.55;
+    border-radius:50%;
+    top:66px;
+}
+
+.blush.left{left:10px}
+.blush.right{right:10px}
+
+/* HATI */
+
+.heart{
+    position:fixed;
+    top:-30px;
+    pointer-events:none;
+    animation:fall linear infinite;
+    z-index:5;
+    opacity:.75;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-30px) rotate(0);
+        opacity:0;
+    }
+    15%{opacity:.8}
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* BINTANG */
+
+.star{
+    position:fixed;
+    pointer-events:none;
+    animation:twinkle 2s infinite ease-in-out;
+    opacity:.7;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:.15;
+        transform:scale(.7);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.2);
+    }
+}
+
+/* NAV */
+
+.nav{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:15px;
+    z-index:20;
+}
+
+.nav button{
+    margin:0;
+    padding:11px 18px;
+    font-size:14px;
+}
+
+.dots{
+    display:flex;
+    gap:6px;
+}
+
+.dot{
+    width:7px;
+    height:7px;
+    background:rgba(255,255,255,.4);
+    border-radius:50%;
+    transition:.3s;
+}
+
+.dot.active{
+    width:20px;
+    border-radius:10px;
+    background:white;
+}
+
+/* MUSIC */
+
+.music{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:30;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.4);
+    background:rgba(255,255,255,.2);
+    backdrop-filter:blur(10px);
+    color:white;
+    margin:0;
+    padding:0;
+}
+
+.note{
+    animation:spin 2s linear infinite;
+}
+
+@keyframes spin{
+    from{transform:rotate(0)}
+    to{transform:rotate(360deg)}
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    h1{
+        font-size:36px;
+    }
+
+    h2{
+        font-size:25px;
+    }
+
+    p{
+        font-size:15px;
+        line-height:1.75;
+    }
+
+    .big{
+        font-size:21px;
+    }
+
+    .panda{
+        transform:scale(.9);
+        margin-bottom:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="glow"></div>
+
+<button class="music" onclick="musicToggle()" id="musicBtn">
+    ♫
+</button>
+
+<div class="slider">
+
+    <!-- SLIDE 1 -->
+
+    <section class="slide active">
+
+        <div class="panda">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+
+            <div class="face">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+            </div>
+        </div>
+
+        <div class="kecil">
+            psst... 🤫
+        </div>
+
+        <h1>
+            aku punya sesuatu
+        </h1>
+
+        <p>
+            khusus buat seseorang yang hari ini ulang tahun 🤍
+        </p>
+
+        <button onclick="nextSlide()">
+            buka pelan-pelan 💌
+        </button>
+
+    </section>
+
+
+    <!-- SLIDE 2 -->
+
+    <section class="slide">
+
+        <div class="panda">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+
+            <div class="face">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+            </div>
+        </div>
+
+        <div class="kecil">
+            hari ini...
+        </div>
+
+        <h2>
+            bukan hari biasa 🥺
+        </h2>
+
+        <p>
+            karena seseorang yang aku sayang
+            bertambah umur hari ini.
+        </p>
+
+    </section>
+
+
+    <!-- SLIDE 3 -->
+
+    <section class="slide">
+
+        <div class="big">
+            HAPPY<br>
+            23rd BIRTHDAY 🎂
+        </div>
+
+        <h1>
+            Andrian 🤎
+        </h1>
+
+        <p>
+            Honey Farizki Andrian Hermawan
+        </p>
+
+    </section>
+
+
+    <!-- SLIDE 4 -->
+
+    <section class="slide">
+
+        <div class="panda">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+
+            <div class="face">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+            </div>
+        </div>
+
+        <h2>
+            makasih yaa 🤍
+        </h2>
+
+        <p>
+            udah hadir di hidup aku.
+        </p>
+
+        <p>
+            makasih udah jadi tempat cerita,
+            tempat bercanda,
+            dan tempat aku jadi diri aku sendiri.
+        </p>
+
+    </section>
+
+
+    <!-- SLIDE 5 -->
+
+    <section class="slide">
+
+        <div class="big">
+            semoga...
+        </div>
+
+        <p>
+            umur 23 ini membawa lebih banyak
+            bahagia daripada sedih.
+        </p>
+
+        <p>
+            lebih banyak tawa daripada air mata.
+        </p>
+
+        <p>
+            dan lebih banyak alasan buat kamu
+            bilang, "aku bahagia." 🤍
+        </p>
+
+    </section>
+
+
+    <!-- SLIDE 6 -->
+
+    <section class="slide">
+
+        <div class="panda">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+
+            <div class="face">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+            </div>
+        </div>
+
+        <p class="big">
+            semoga semua yang kamu perjuangin
+            pelan-pelan jadi nyata. ✨
+        </p>
+
+        <p>
+            rezekinya dilancarin,
+            urusannya dimudahin,
+            dan hatinya selalu dijaga.
+        </p>
+
+    </section>
+
+
+    <!-- SLIDE 7 -->
+
+    <section class="slide">
+
+        <h2>
+            dan satu hal lagi...
+        </h2>
+
+        <p class="big">
+            jangan terlalu keras
+            sama diri sendiri.
+        </p>
+
+        <p>
+            kamu gak harus selalu kuat.
+            kalau capek, istirahat.
+            kalau berat, pelan-pelan.
+        </p>
+
+    </section>
+
+
+    <!-- SLIDE 8 -->
+
+    <section class="slide">
+
+        <div class="panda">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+
+            <div class="face">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+            </div>
+        </div>
+
+        <p class="big">
+            semoga aku masih boleh
+            nemenin kamu...
+        </p>
+
+        <p>
+            di banyak cerita berikutnya. 🤍
+        </p>
+
+    </section>
+
+
+    <!-- SLIDE 9 -->
+
+    <section class="slide">
+
+        <div class="kecil">
+            last one...
+        </div>
+
+        <h1>
+            Happy Birthday 🤎
+        </h1>
+
+        <p class="big">
+            I love you, Andrian.
+        </p>
+
+        <p>
+            semoga hari ini,
+            besok,
+            dan hari-hari setelahnya
+            selalu ada alasan buat kamu tersenyum.
+        </p>
+
+        <div style="font-size:30px;margin-top:20px;">
+            🐼🤍🤎
+        </div>
+
+    </section>
+
+</div>
+
+
+<div class="nav">
+
+    <button onclick="prevSlide()">
+        ‹
+    </button>
+
+    <div class="dots" id="dots"></div>
+
+    <button onclick="nextSlide()">
+        ›
+    </button>
+
+</div>
+
+
+<script>
+
+/* SLIDE SYSTEM */
+
+const slides = document.querySelectorAll(".slide");
+const dotsContainer = document.getElementById("dots");
+
+let current = 0;
+
+slides.forEach((_,i)=>{
+
+    const dot = document.createElement("div");
+
+    dot.className = "dot";
+
+    if(i===0){
+        dot.classList.add("active");
+    }
+
+    dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(index){
+
+    if(index < 0){
+        index = slides.length - 1;
+    }
+
+    if(index >= slides.length){
+        index = 0;
+    }
+
+    slides[current].classList.remove("active");
+    dots[current].classList.remove("active");
+
+    current = index;
+
+    slides[current].classList.add("active");
+    dots[current].classList.add("active");
+}
+
+function nextSlide(){
+    showSlide(current + 1);
+}
+
+function prevSlide(){
+    showSlide(current - 1);
+}
+
+
+/* SWIPE HP */
+
+let startX = 0;
+
+document.addEventListener("touchstart",e=>{
+    startX = e.touches[0].clientX;
+});
+
+document.addEventListener("touchend",e=>{
+
+    const endX = e.changedTouches[0].clientX;
+    const distance = endX - startX;
+
+    if(Math.abs(distance) > 60){
+
+        if(distance < 0){
+            nextSlide();
+        }else{
+            prevSlide();
+        }
+
+    }
+});
+
+
+/* LOVE JATUH */
+
+const hearts = ["🤍","🤎","♡","♥","💗"];
+
+for(let i=0;i<30;i++){
+
+    const h = document.createElement("div");
+
+    h.className = "heart";
+
+    h.innerHTML =
+        hearts[Math.floor(Math.random()*hearts.length)];
+
+    h.style.left =
+        Math.random()*100 + "vw";
+
+    h.style.fontSize =
+        (11 + Math.random()*18) + "px";
+
+    h.style.animationDuration =
+        (5 + Math.random()*7) + "s";
+
+    h.style.animationDelay =
+        Math.random()*7 + "s";
+
+    document.body.appendChild(h);
+}
+
+
+/* BINTANG */
+
+for(let i=0;i<20;i++){
+
+    const s = document.createElement("div");
+
+    s.className = "star";
+
+    s.innerHTML = "✦";
+
+    s.style.left =
+        Math.random()*100 + "vw";
+
+    s.style.top =
+        Math.random()*100 + "vh";
+
+    s.style.fontSize =
+        (7 + Math.random()*10) + "px";
+
+    s.style.animationDelay =
+        Math.random()*2 + "s";
+
+    document.body.appendChild(s);
+}
+
+
+/* MUSIK AESTHETIC
+   Dibuat menggunakan Web Audio API,
+   jadi tidak membutuhkan file lagu.
+*/
+
+let audioContext;
+let musicPlaying = false;
+let timer;
+
+function musicToggle(){
+
+    const btn = document.getElementById("musicBtn");
+
+    if(!audioContext){
+
+        audioContext =
+            new (window.AudioContext ||
+            window.webkitAudioContext)();
+    }
+
+    if(musicPlaying){
+
+        clearInterval(timer);
+
+        musicPlaying = false;
+
+        btn.innerHTML = "♫";
+
+        return;
+    }
+
+    audioContext.resume();
+
+    musicPlaying = true;
+
+    btn.innerHTML = '<span class="note">♪</span>';
+
+    playMelody();
+
+    timer = setInterval(playMelody,5000);
+}
+
+
+function playTone(freq,time,duration,volume=.045){
+
+    const osc =
+        audioContext.createOscillator();
+
+    const gain =
+        audioContext.createGain();
+
+    osc.type = "sine";
+
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(
+        0,
+        time
+    );
+
+    gain.gain.linearRampToValueAtTime(
+        volume,
+        time + .08
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        .001,
+        time + duration
+    );
+
+    osc.connect(gain);
+
+    gain.connect(
+        audioContext.destination
+    );
+
+    osc.start(time);
+
+    osc.stop(time + duration);
+}
+
+
+function playMelody(){
+
+    const now =
+        audioContext.currentTime;
+
+    const notes = [
+        261.63,
+        329.63,
+        392.00,
+        329.63,
+        293.66,
+        349.23,
+        440.00,
+        392.00
+    ];
+
+    notes.forEach((note,i)=>{
+
+        playTone(
+            note,
+            now + i*.55,
+            1.1,
+            .035
+        );
+
+    });
+}
+
+</script>
+
+</body>
+  </html>
